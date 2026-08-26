@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VrixzVerse - Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- HEADER -->
+        <div class="header">
+            <h1>⚡ VRIXZVERSE ⚡</h1>
+            <p>Portal • Tools • Download</p>
+        </div>
+
+        <!-- CAPTCHA -->
+        <div class="captcha-section">
+            <h2>🔐 welcome to my website: fahrinoviansyah9A</h2>
+            <div class="sub">Verifikasi untuk mengakses semua fitur</div>
+            <div class="captcha-box">
+                <input type="checkbox" id="captchaCheck">
+                <label for="captchaCheck">Saya bukan robot</label>
+                <span class="status unverified" id="captchaStatus">❌ Belum diverifikasi</span>
+            </div>
+        </div>
+
+        <!-- BUTTON GRID -->
+        <div class="btn-grid">
+            <a href="#" class="btn-bug" id="bugBtn">
+                <span class="icon">🐞</span> WEB BUG
+            </a>
+            <a href="https://whatsapp.com/channel/0029Vb8Gn6k6BIEdipNirk0g" target="_blank" class="btn-neon">
+                <span class="icon">📢</span> SALURAN RESMI
+            </a>
+            <button id="followBtn" class="btn-neon">
+                <span class="icon">🎵</span> FOLLOW ADMIN
+            </button>
+            <a href="https://sociabuzz.com/vahripakef" target="_blank" class="btn-neon">
+                <span class="icon">💎</span> KEPERLUAN LAIN
+            </a>
+            <a href="https://fahrinoviansyah.youware.app" target="_blank" class="btn-neon">
+                <span class="icon">🛠️</span> TOOLS FF
+            </a>
+        </div>
+
+        <!-- DOWNLOAD -->
+        <div class="download-section">
+            <h3>📥 DOWNLOAD APK</h3>
+            <p>Klik tombol di bawah untuk mengunduh base.apk dari repo GitHub</p>
+            <button class="btn-download" id="downloadBtn">⬇ DOWNLOAD base.apk</button>
+            <div id="downloadStatus" style="margin-top:12px;color:#888;font-size:14px;"></div>
+        </div>
+
+        <!-- FOLLOW POPUP -->
+        <div class="follow-popup" id="followPopup">
+            <div class="follow-popup-content">
+                <button class="follow-close" id="followClose">✖</button>
+                <h3>🎵 FOLLOW ADMIN</h3>
+                <a href="https://www.tiktok.com/@fhringawurbangetlho?_r=1&_t=ZS-99CdmN5UVtv" target="_blank" class="follow-item">1. @fhringawurbangetlho</a>
+                <a href="https://www.tiktok.com/@vachryreal?_r=1&_t=ZS-99CdpQvS9we" target="_blank" class="follow-item">2. @vachryreal</a>
+                <a href="https://www.tiktok.com/@ridiundangteri15?_r=1&_t=ZS-99CXeJY5vP8" target="_blank" class="follow-item">3. @ridiundangteri15 (NEW)</a>
+            </div>
+        </div>
+
+        <!-- ORDER -->
+        <div class="order-section">
+            <h3>📦 ORDER APK / WEB</h3>
+            <div class="order-form">
+                <input type="text" id="orderKonsep" placeholder="Konsep / Keperluan APK">
+                <select id="orderType">
+                    <option value="FREE">FREE</option>
+                    <option value="VIP">VIP</option>
+                </select>
+                <input type="text" id="orderNominal" placeholder="Nominal bayar (jika VIP)" style="display:none;">
+                <button class="btn-order" id="orderBtn">📤 ORDER VIA WHATSAPP</button>
+            </div>
+        </div>
+
+        <!-- ARTIKEL -->
+        <div class="articles" id="articlesContainer">
+            <!-- akan diisi JS -->
+        </div>
+
+        <!-- FOOTER -->
+        <div class="footer">
+            © 2026 VrixzVerse • All rights reserved
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
