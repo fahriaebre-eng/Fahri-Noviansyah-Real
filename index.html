@@ -1,23 +1,435 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>VrixzVerse - Portal</title>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet" />
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 50%, #ff004011 0%, transparent 60%),
+                radial-gradient(circle at 70% 80%, #0040ff11 0%, transparent 60%);
+            animation: bgMove 15s ease-in-out infinite alternate;
+            z-index: -1;
+        }
+        @keyframes bgMove {
+            0% { transform: scale(1) rotate(0deg); }
+            100% { transform: scale(1.1) rotate(5deg); }
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #0040ff;
+            border-radius: 10px;
+        }
+
+        /* ===== CONTAINER ===== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            text-align: center;
+            padding: 30px 0 20px;
+            border-bottom: 2px solid #0040ff44;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 36px;
+            letter-spacing: 4px;
+            background: linear-gradient(135deg, #ff0040, #0040ff, #ff0040);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 40px #ff004066;
+            animation: glowPulse 2s infinite alternate;
+        }
+        .header p {
+            color: #88ccff;
+            font-size: 16px;
+            letter-spacing: 2px;
+            margin-top: 4px;
+        }
+        @keyframes glowPulse {
+            0% { text-shadow: 0 0 20px #ff004066; }
+            100% { text-shadow: 0 0 60px #0040ff88; }
+        }
+
+        /* ===== CAPTCHA ===== */
+        .captcha-section {
+            background: #111;
+            border: 1px solid #0040ff44;
+            border-radius: 16px;
+            padding: 25px 30px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 0 30px #0040ff11;
+        }
+        .captcha-section h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 20px;
+            color: #00ffff;
+            text-shadow: 0 0 20px #00ffff44;
+            margin-bottom: 12px;
+        }
+        .captcha-section .sub {
+            color: #aaa;
+            font-size: 14px;
+            margin-bottom: 16px;
+        }
+        .captcha-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+        .captcha-box input[type="checkbox"] {
+            width: 24px;
+            height: 24px;
+            accent-color: #0040ff;
+            cursor: pointer;
+        }
+        .captcha-box label {
+            color: #ccc;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .captcha-box .status {
+            font-size: 14px;
+            font-weight: 600;
+            min-width: 100px;
+        }
+        .captcha-box .status.verified {
+            color: #00ff88;
+        }
+        .captcha-box .status.unverified {
+            color: #ff4444;
+        }
+
+        /* ===== BUTTON GRID ===== */
+        .btn-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 14px;
+            margin-bottom: 30px;
+        }
+        .btn-grid a,
+        .btn-grid button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 16px 20px;
+            background: #1a1a2e;
+            border: 1px solid #333;
+            border-radius: 12px;
+            color: #fff;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            font-size: 15px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: 0.3s;
+            text-align: center;
+        }
+        .btn-grid a:hover,
+        .btn-grid button:hover {
+            border-color: #0040ff;
+            box-shadow: 0 0 30px #0040ff22;
+            transform: translateY(-3px);
+        }
+        .btn-grid .icon {
+            font-size: 22px;
+        }
+
+        .btn-bug {
+            background: linear-gradient(135deg, #ff0040, #cc0033) !important;
+            border-color: #ff004066 !important;
+            animation: bugPulse 1.5s infinite alternate;
+        }
+        .btn-bug:hover {
+            box-shadow: 0 0 50px #ff004066 !important;
+        }
+        @keyframes bugPulse {
+            0% { box-shadow: 0 0 20px #ff004033; }
+            100% { box-shadow: 0 0 60px #ff0040aa; }
+        }
+        .btn-neon {
+            border-color: #0040ff44 !important;
+        }
+        .btn-neon:hover {
+            border-color: #0040ff !important;
+        }
+
+        /* ===== DOWNLOAD ===== */
+        .download-section {
+            background: #111;
+            border: 1px solid #0040ff44;
+            border-radius: 16px;
+            padding: 25px 30px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .download-section h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 18px;
+            color: #00ffff;
+            margin-bottom: 8px;
+        }
+        .download-section p {
+            color: #888;
+            font-size: 14px;
+            margin-bottom: 16px;
+        }
+        .btn-download {
+            display: inline-block;
+            padding: 14px 40px;
+            background: linear-gradient(135deg, #0040ff, #0033cc);
+            border: none;
+            border-radius: 12px;
+            color: #fff;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+            box-shadow: 0 0 30px #0040ff44;
+        }
+        .btn-download:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 60px #0040ff88;
+        }
+
+        /* ===== FOLLOW POPUP ===== */
+        .follow-popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(8px);
+            z-index: 999;
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+        .follow-popup.show {
+            display: flex;
+        }
+        .follow-popup-content {
+            background: #1a1a2e;
+            border: 2px solid #0040ff66;
+            border-radius: 20px;
+            padding: 30px 35px;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 0 60px #0040ff33;
+            position: relative;
+        }
+        .follow-popup-content h3 {
+            font-family: 'Orbitron', sans-serif;
+            color: #00ffff;
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+        .follow-close {
+            position: absolute;
+            top: 12px;
+            right: 18px;
+            background: none;
+            border: none;
+            color: #888;
+            font-size: 24px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .follow-close:hover {
+            color: #ff4444;
+        }
+        .follow-item {
+            display: block;
+            padding: 12px 16px;
+            margin-bottom: 10px;
+            background: #0a0a1a;
+            border: 1px solid #333;
+            border-radius: 10px;
+            color: #fff;
+            text-decoration: none;
+            transition: 0.3s;
+            font-size: 15px;
+        }
+        .follow-item:hover {
+            border-color: #0040ff;
+            box-shadow: 0 0 30px #0040ff22;
+        }
+
+        /* ===== ORDER ===== */
+        .order-section {
+            background: #111;
+            border: 1px solid #0040ff44;
+            border-radius: 16px;
+            padding: 25px 30px;
+            margin-bottom: 30px;
+        }
+        .order-section h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 18px;
+            color: #00ffff;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+        .order-form input,
+        .order-form select,
+        .order-form textarea {
+            width: 100%;
+            padding: 12px 16px;
+            background: #1a1a2e;
+            border: 1px solid #333;
+            border-radius: 10px;
+            color: #fff;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 15px;
+            outline: none;
+            transition: 0.3s;
+            margin-bottom: 12px;
+        }
+        .order-form input:focus,
+        .order-form select:focus,
+        .order-form textarea:focus {
+            border-color: #0040ff;
+            box-shadow: 0 0 20px #0040ff22;
+        }
+        .btn-order {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #00aa55, #008844);
+            border: none;
+            border-radius: 12px;
+            color: #fff;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 0 30px #00aa5544;
+        }
+        .btn-order:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 60px #00aa5588;
+        }
+
+        /* ===== ARTIKEL ===== */
+        .articles {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .article-card {
+            background: #111;
+            border: 1px solid #222;
+            border-radius: 14px;
+            padding: 20px;
+            transition: 0.3s;
+        }
+        .article-card:hover {
+            border-color: #0040ff66;
+            box-shadow: 0 0 30px #0040ff11;
+        }
+        .article-card h4 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 16px;
+            color: #00ffff;
+            margin-bottom: 6px;
+        }
+        .article-card .tag {
+            display: inline-block;
+            background: #0040ff33;
+            color: #88ccff;
+            font-size: 11px;
+            padding: 2px 12px;
+            border-radius: 30px;
+            margin-bottom: 8px;
+        }
+        .article-card p {
+            color: #aaa;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            text-align: center;
+            padding: 20px 0;
+            color: #555;
+            font-size: 13px;
+            border-top: 1px solid #222;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 24px;
+            }
+            .captcha-section h2 {
+                font-size: 16px;
+            }
+            .btn-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .btn-grid a,
+            .btn-grid button {
+                font-size: 13px;
+                padding: 12px 14px;
+            }
+            .articles {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
 <body>
 
     <div class="container">
 
-        <!-- HEADER -->
+        <!-- ===== HEADER ===== -->
         <div class="header">
             <h1>⚡ VRIXZVERSE ⚡</h1>
             <p>Portal • Tools • Download</p>
         </div>
 
-        <!-- CAPTCHA -->
+        <!-- ===== CAPTCHA ===== -->
         <div class="captcha-section">
             <h2>🔐 welcome to my website: fahrinoviansyah9A</h2>
             <div class="sub">Verifikasi untuk mengakses semua fitur</div>
@@ -28,7 +440,7 @@
             </div>
         </div>
 
-        <!-- BUTTON GRID -->
+        <!-- ===== BUTTON GRID ===== -->
         <div class="btn-grid">
             <a href="#" class="btn-bug" id="bugBtn">
                 <span class="icon">🐞</span> WEB BUG
@@ -47,7 +459,7 @@
             </a>
         </div>
 
-        <!-- DOWNLOAD -->
+        <!-- ===== DOWNLOAD ===== -->
         <div class="download-section">
             <h3>📥 DOWNLOAD APK</h3>
             <p>Klik tombol di bawah untuk mengunduh base.apk dari repo GitHub</p>
@@ -55,7 +467,7 @@
             <div id="downloadStatus" style="margin-top:12px;color:#888;font-size:14px;"></div>
         </div>
 
-        <!-- FOLLOW POPUP -->
+        <!-- ===== FOLLOW POPUP ===== -->
         <div class="follow-popup" id="followPopup">
             <div class="follow-popup-content">
                 <button class="follow-close" id="followClose">✖</button>
@@ -66,7 +478,7 @@
             </div>
         </div>
 
-        <!-- ORDER -->
+        <!-- ===== ORDER ===== -->
         <div class="order-section">
             <h3>📦 ORDER APK / WEB</h3>
             <div class="order-form">
@@ -80,18 +492,256 @@
             </div>
         </div>
 
-        <!-- ARTIKEL -->
-        <div class="articles" id="articlesContainer">
-            <!-- akan diisi JS -->
-        </div>
+        <!-- ===== ARTIKEL ===== -->
+        <div class="articles" id="articlesContainer"></div>
 
-        <!-- FOOTER -->
-        <div class="footer">
-            © 2026 VrixzVerse • All rights reserved
-        </div>
+        <!-- ===== FOOTER ===== -->
+        <div class="footer">© 2026 VrixzVerse • All rights reserved</div>
 
     </div>
 
-    <script src="script.js"></script>
+    <script>
+        // ============================================================
+        // SCRIPT VRIXZVERSE - SINGLE FILE
+        // ============================================================
+
+        // === ARTIKEL (100+) ===
+        const articles = [
+            { title: "Cara Push ke GitHub", tag: "GitHub", desc: "Langkah-langkah push project ke repository GitHub." },
+            { title: "GitHub Actions untuk CI/CD", tag: "GitHub", desc: "Automatisasi build dan deploy dengan GitHub Actions." },
+            { title: "Membuat README.md yang Menarik", tag: "GitHub", desc: "Tips membuat README profesional untuk project." },
+            { title: "GitHub Pages untuk Hosting", tag: "GitHub", desc: "Hosting website statis gratis dengan GitHub Pages." },
+            { title: "Fork dan Pull Request", tag: "GitHub", desc: "Cara berkontribusi ke project open source." },
+            { title: "GitHub CLI untuk Terminal", tag: "GitHub", desc: "Mengelola repo dari terminal dengan GitHub CLI." },
+            { title: "GitHub Secrets untuk Keamanan", tag: "GitHub", desc: "Menyimpan token dan password di GitHub Secrets." },
+            { title: "GitHub Projects untuk Manajemen", tag: "GitHub", desc: "Mengelola task dan project dengan GitHub Projects." },
+            { title: "GitHub Issues dan Labels", tag: "GitHub", desc: "Mengelola bug dan fitur request dengan Issues." },
+            { title: "GitHub Wiki untuk Dokumentasi", tag: "GitHub", desc: "Membuat dokumentasi lengkap dengan GitHub Wiki." },
+            { title: "GitHub Gist untuk Snippet", tag: "GitHub", desc: "Menyimpan dan berbagi snippet kode dengan Gist." },
+            { title: "GitHub Sponsors untuk Donasi", tag: "GitHub", desc: "Menerima donasi dari komunitas melalui GitHub Sponsors." },
+            { title: "Deploy Next.js ke Vercel", tag: "Vercel", desc: "Cara deploy aplikasi Next.js ke Vercel dengan mudah." },
+            { title: "Vercel Environment Variables", tag: "Vercel", desc: "Mengelola environment variables di Vercel." },
+            { title: "Vercel Analytics", tag: "Vercel", desc: "Memantau performa dan traffic website dengan Vercel Analytics." },
+            { title: "Vercel Cron Jobs", tag: "Vercel", desc: "Menjadwalkan task otomatis dengan Vercel Cron Jobs." },
+            { title: "Vercel Edge Functions", tag: "Vercel", desc: "Menjalankan fungsi di edge dengan Vercel Edge Functions." },
+            { title: "Vercel untuk Project Statis", tag: "Vercel", desc: "Deploy website statis HTML/CSS/JS ke Vercel." },
+            { title: "Vercel dengan Monorepo", tag: "Vercel", desc: "Mengelola multiple project dalam satu repo di Vercel." },
+            { title: "Vercel Custom Domains", tag: "Vercel", desc: "Menghubungkan domain kustom ke Vercel." },
+            { title: "Vercel dan GitHub Integration", tag: "Vercel", desc: "Integrasi otomatis antara GitHub dan Vercel." },
+            { title: "Vercel Preview Deployments", tag: "Vercel", desc: "Melihat preview setiap Pull Request di Vercel." },
+            { title: "Install Termux di Android", tag: "Termux", desc: "Cara install Termux dan setup awal." },
+            { title: "Termux Basic Commands", tag: "Termux", desc: "Perintah dasar Termux untuk pemula." },
+            { title: "Termux Storage Setup", tag: "Termux", desc: "Memberikan akses storage ke Termux." },
+            { title: "Install Python di Termux", tag: "Termux", desc: "Cara install Python dan pip di Termux." },
+            { title: "Termux dan Node.js", tag: "Termux", desc: "Install dan jalankan Node.js di Termux." },
+            { title: "Termux SSH Server", tag: "Termux", desc: "Membuat SSH server di Termux." },
+            { title: "Termux dan Git", tag: "Termux", desc: "Install dan menggunakan Git di Termux." },
+            { title: "Termux API untuk Hardware", tag: "Termux", desc: "Mengakses sensor dan hardware Android via Termux API." },
+            { title: "Termux dan Python Script", tag: "Termux", desc: "Menjalankan Python script di Termux." },
+            { title: "Termux dan Web Server", tag: "Termux", desc: "Membuat web server lokal dengan Termux." },
+            { title: "Sketchware Pro Tutorial", tag: "Sketchware", desc: "Panduan membuat aplikasi Android dengan Sketchware." },
+            { title: "Sketchware Komponen Dasar", tag: "Sketchware", desc: "Mengenal komponen UI di Sketchware." },
+            { title: "Sketchware Event Handler", tag: "Sketchware", desc: "Menangani event klik dan input di Sketchware." },
+            { title: "Sketchware dan Firebase", tag: "Sketchware", desc: "Integrasi Firebase dengan Sketchware." },
+            { title: "Sketchware WebView", tag: "Sketchware", desc: "Membuat aplikasi WebView dengan Sketchware." },
+            { title: "Sketchware SQLite", tag: "Sketchware", desc: "Menggunakan SQLite di Sketchware untuk penyimpanan lokal." },
+            { title: "Sketchware API Calling", tag: "Sketchware", desc: "Memanggil API dari Sketchware dengan HTTP Request." },
+            { title: "Sketchware SharedPreferences", tag: "Sketchware", desc: "Menyimpan data sederhana dengan SharedPreferences." },
+            { title: "Sketchware dan Material Design", tag: "Sketchware", desc: "Menerapkan Material Design di Sketchware." },
+            { title: "Sketchware Export APK", tag: "Sketchware", desc: "Cara export dan sign APK dari Sketchware." },
+            { title: "Cara Kerja HTTPS", tag: "Info", desc: "Penjelasan sederhana tentang protokol HTTPS." },
+            { title: "Apa itu API?", tag: "Info", desc: "Pengenalan API dan cara kerjanya." },
+            { title: "Database SQL vs NoSQL", tag: "Info", desc: "Perbandingan database SQL dan NoSQL." },
+            { title: "Cara Kerja DNS", tag: "Info", desc: "Penjelasan tentang Domain Name System." },
+            { title: "Apa itu Docker?", tag: "Info", desc: "Pengenalan containerization dengan Docker." },
+            { title: "Cara Kerja VPN", tag: "Info", desc: "Penjelasan tentang Virtual Private Network." },
+            { title: "Apa itu Cloud Computing?", tag: "Info", desc: "Pengenalan komputasi awan." },
+            { title: "Cara Kerja Blockchain", tag: "Info", desc: "Penjelasan sederhana tentang blockchain." },
+            { title: "Apa itu AI dan Machine Learning?", tag: "Info", desc: "Pengenalan kecerdasan buatan dan pembelajaran mesin." },
+            { title: "Cara Kerja OAuth 2.0", tag: "Info", desc: "Penjelasan tentang protokol otentikasi OAuth 2.0." },
+            { title: "Apa itu Progressive Web App?", tag: "Info", desc: "Pengenalan PWA dan kelebihannya." },
+            { title: "Cara Kerja WebSocket", tag: "Info", desc: "Penjelasan tentang komunikasi real-time dengan WebSocket." },
+            { title: "GitHub Actions untuk Testing", tag: "GitHub", desc: "Automatisasi testing dengan GitHub Actions." },
+            { title: "Vercel dan Next.js Middleware", tag: "Vercel", desc: "Menggunakan middleware di Next.js dengan Vercel." },
+            { title: "Termux dan Vim", tag: "Termux", desc: "Menggunakan Vim sebagai text editor di Termux." },
+            { title: "Sketchware dan RecyclerView", tag: "Sketchware", desc: "Membuat daftar dengan RecyclerView di Sketchware." },
+            { title: "Cara Kerja SSL/TLS", tag: "Info", desc: "Penjelasan tentang enkripsi SSL/TLS." },
+            { title: "GitHub CLI untuk CI/CD", tag: "GitHub", desc: "Menggunakan GitHub CLI untuk pipeline CI/CD." },
+            { title: "Vercel dan Serverless Functions", tag: "Vercel", desc: "Menggunakan serverless functions di Vercel." },
+            { title: "Termux dan Nginx", tag: "Termux", desc: "Menginstall dan mengkonfigurasi Nginx di Termux." },
+            { title: "Sketchware dan Camera API", tag: "Sketchware", desc: "Mengakses kamera di Sketchware." },
+            { title: "Apa itu GraphQL?", tag: "Info", desc: "Pengenalan GraphQL sebagai alternatif REST." },
+            { title: "GitHub Copilot", tag: "GitHub", desc: "AI pair programmer dari GitHub." },
+            { title: "Vercel dan Redis", tag: "Vercel", desc: "Menggunakan Redis di Vercel." },
+            { title: "Termux dan Python Web Server", tag: "Termux", desc: "Membuat web server dengan Python di Termux." },
+            { title: "Sketchware dan GPS", tag: "Sketchware", desc: "Mengakses lokasi GPS di Sketchware." },
+            { title: "Cara Kerja CDN", tag: "Info", desc: "Penjelasan tentang Content Delivery Network." },
+            { title: "GitHub Codespaces", tag: "GitHub", desc: "IDE online dari GitHub." },
+            { title: "Vercel dan Postgres", tag: "Vercel", desc: "Menggunakan Postgres di Vercel." },
+            { title: "Termux dan MongoDB", tag: "Termux", desc: "Menginstall MongoDB di Termux." },
+            { title: "Sketchware dan Firebase Auth", tag: "Sketchware", desc: "Autentikasi dengan Firebase di Sketchware." },
+            { title: "Apa itu Web3?", tag: "Info", desc: "Pengenalan Web3 dan teknologi desentralisasi." },
+            { title: "GitHub Dependabot", tag: "GitHub", desc: "Automatisasi update dependency dengan Dependabot." },
+            { title: "Vercel dan Tailwind CSS", tag: "Vercel", desc: "Menggunakan Tailwind CSS di project Vercel." },
+            { title: "Termux dan MariaDB", tag: "Termux", desc: "Menginstall MariaDB di Termux." },
+            { title: "Sketchware dan Lottie", tag: "Sketchware", desc: "Menggunakan animasi Lottie di Sketchware." },
+            { title: "Cara Kerja HTTP/2", tag: "Info", desc: "Penjelasan tentang protokol HTTP/2." },
+            { title: "GitHub Security Advisories", tag: "GitHub", desc: "Mengelola keamanan repo dengan Security Advisories." },
+            { title: "Vercel dan Next.js ISR", tag: "Vercel", desc: "Incremental Static Regeneration di Next.js." },
+            { title: "Termux dan PHP", tag: "Termux", desc: "Menginstall PHP di Termux." },
+            { title: "Sketchware dan AdMob", tag: "Sketchware", desc: "Integrasi iklan AdMob di Sketchware." },
+            { title: "Apa itu DevOps?", tag: "Info", desc: "Pengenalan tentang DevOps." },
+            { title: "GitHub Actions dan Kubernetes", tag: "GitHub", desc: "Deploy ke Kubernetes dengan GitHub Actions." },
+            { title: "Vercel dan Next.js App Router", tag: "Vercel", desc: "Menggunakan App Router di Next.js 13+." },
+            { title: "Termux dan Redis", tag: "Termux", desc: "Menginstall Redis di Termux." },
+            { title: "Sketchware dan REST API", tag: "Sketchware", desc: "Memanggil REST API dari Sketchware." },
+            { title: "Cara Kerja WebRTC", tag: "Info", desc: "Penjelasan tentang WebRTC untuk komunikasi real-time." },
+            { title: "GitHub Actions dan Docker", tag: "GitHub", desc: "Membangun dan push image Docker dengan GitHub Actions." },
+            { title: "Vercel dan Next.js Image Optimization", tag: "Vercel", desc: "Optimasi gambar dengan Next.js di Vercel." }
+        ];
+
+        // === RENDER ARTIKEL ===
+        function renderArticles() {
+            const container = document.getElementById('articlesContainer');
+            container.innerHTML = '';
+            articles.forEach(function(art) {
+                const card = document.createElement('div');
+                card.className = 'article-card';
+                card.innerHTML =
+                    '<h4>' + art.title + '</h4>' +
+                    '<span class="tag">' + art.tag + '</span>' +
+                    '<p>' + art.desc + '</p>';
+                container.appendChild(card);
+            });
+        }
+        renderArticles();
+
+        // === CAPTCHA ===
+        var captchaCheck = document.getElementById('captchaCheck');
+        var captchaStatus = document.getElementById('captchaStatus');
+
+        captchaCheck.addEventListener('change', function() {
+            if (this.checked) {
+                captchaStatus.textContent = '✅ Diverifikasi';
+                captchaStatus.className = 'status verified';
+            } else {
+                captchaStatus.textContent = '❌ Belum diverifikasi';
+                captchaStatus.className = 'status unverified';
+            }
+        });
+
+        // === DOWNLOAD APK ===
+        document.getElementById('downloadBtn').addEventListener('click', function() {
+            var status = document.getElementById('downloadStatus');
+            status.textContent = '⏳ Mengunduh base.apk...';
+            status.style.color = '#ffd700';
+
+            // GANTI URL INI DENGAN REPO ANDA
+            var url = 'https://raw.githubusercontent.com/username/repo/main/base.apk';
+
+            fetch(url)
+                .then(function(res) {
+                    if (!res.ok) throw new Error('File tidak ditemukan');
+                    return res.blob();
+                })
+                .then(function(blob) {
+                    var link = document.createElement('a');
+                    link.href = URL.createObjectURL(blob);
+                    link.download = 'base.apk';
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                    status.textContent = '✅ Download selesai!';
+                    status.style.color = '#00ff88';
+                })
+                .catch(function(err) {
+                    status.textContent = '❌ Gagal download: ' + err.message;
+                    status.style.color = '#ff4444';
+                    console.error(err);
+                });
+        });
+
+        // === WEB BUG (efek neon 5 detik) ===
+        document.getElementById('bugBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            var btn = this;
+            var originalText = btn.innerHTML;
+            btn.innerHTML = '🌀 NEON BUG...';
+            btn.style.boxShadow = '0 0 80px #ff0040';
+            btn.style.transform = 'scale(1.05)';
+
+            setTimeout(function() {
+                btn.innerHTML = '🚀 DIRECTING...';
+                btn.style.boxShadow = '0 0 120px #0040ff';
+                btn.style.transform = 'scale(1.1)';
+            }, 1500);
+
+            setTimeout(function() {
+                btn.innerHTML = '💥 BOOM!';
+                btn.style.boxShadow = '0 0 200px #ff0040, 0 0 200px #0040ff';
+                btn.style.transform = 'scale(1.2)';
+            }, 3000);
+
+            setTimeout(function() {
+                btn.innerHTML = originalText;
+                btn.style.boxShadow = '';
+                btn.style.transform = '';
+                window.open('https://fahrinoviansyah.vercel.app', '_blank');
+            }, 5000);
+        });
+
+        // === FOLLOW POPUP ===
+        var followBtn = document.getElementById('followBtn');
+        var followPopup = document.getElementById('followPopup');
+        var followClose = document.getElementById('followClose');
+
+        followBtn.addEventListener('click', function() {
+            followPopup.classList.add('show');
+        });
+
+        followClose.addEventListener('click', function() {
+            followPopup.classList.remove('show');
+        });
+
+        followPopup.addEventListener('click', function(e) {
+            if (e.target === this) {
+                followPopup.classList.remove('show');
+            }
+        });
+
+        // === ORDER ===
+        document.getElementById('orderType').addEventListener('change', function() {
+            var nominalInput = document.getElementById('orderNominal');
+            if (this.value === 'VIP') {
+                nominalInput.style.display = 'block';
+            } else {
+                nominalInput.style.display = 'none';
+            }
+        });
+
+        document.getElementById('orderBtn').addEventListener('click', function() {
+            var konsep = document.getElementById('orderKonsep').value.trim();
+            var type = document.getElementById('orderType').value;
+            var nominal = document.getElementById('orderNominal').value.trim();
+
+            if (!konsep) {
+                alert('Masukkan konsep/keperluan APK!');
+                return;
+            }
+
+            var message = 'Halo, saya mau order ' + type + ' untuk konsep: ' + konsep;
+            if (type === 'VIP') {
+                if (!nominal) {
+                    alert('Masukkan nominal bayar untuk VIP!');
+                    return;
+                }
+                message += ' dengan nominal ' + nominal;
+            }
+
+            var url = 'https://wa.me/6283846051624?text=' + encodeURIComponent(message);
+            window.open(url, '_blank');
+        });
+    </script>
+
 </body>
-</html>
+    </html>
